@@ -10,7 +10,7 @@ class Retriever:
         self.chunks: list[Chunk] = load_all_chunks()
         self.model = SentenceTransformer(EMBEDDING_MODEL)
         texts = [f"passage: {c.embed_text}" for c in self.chunks]
-        # normalized vectors: dot product == cosine similarity
+        
         self.matrix = self.model.encode(
             texts, normalize_embeddings=True, show_progress_bar=False
         )

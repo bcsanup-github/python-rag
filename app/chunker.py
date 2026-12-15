@@ -16,7 +16,7 @@ class Chunk:
 
     @property
     def embed_text(self) -> str:
-        """Text  embed: heading context + body."""
+        
         return f"{self.heading}\n{self.text}"
 
 

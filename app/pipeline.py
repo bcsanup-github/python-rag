@@ -1,7 +1,7 @@
 from app.llm import generate_answer, translate_question
 from app.retriever import Retriever
 
-MIN_SCORE = 0.75  # guard for totally off-topic questions only
+MIN_SCORE = 0.75  
 MAX_SOURCES = 5
 
 
@@ -13,7 +13,7 @@ class Pipeline:
         try:
             queries = [question, translate_question(question)]
         except Exception:
-            queries = [question]  # fall back to single-language search
+            queries = [question]  
 
         results = self.retriever.search_multi(queries)
         if not results or results[0][1] < MIN_SCORE:

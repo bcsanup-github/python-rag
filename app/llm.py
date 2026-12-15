@@ -46,7 +46,7 @@ def _get_client():
 
 
 def _generate(model: str, contents: str, config: types.GenerateContentConfig):
-    """Call Gemini; on a 429 (free-tier rate limit) wait and retry."""
+    
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             return _get_client().models.generate_content(
