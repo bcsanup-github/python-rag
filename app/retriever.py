@@ -16,9 +16,16 @@ class Retriever:
         )
 
     def search(self, question: str, k: int = TOP_K) -> list[tuple[Chunk, float]]:
-        q = self.model.encode(
-            [f"query: {question}"], normalize_embeddings=True
-        )[0]
-        scores = self.matrix @ q
-        top = np.argsort(scores)[::-1][:k]
-        return [(self.chunks[i], float(scores[i])) for i in top]
+        return self.search_multi([question], k)
+
+    def search_multi(self, queries: list[str], k: int = TOP_K) -> list[tuple[Chunk, float]]:
+        """Search with several phrasings (e.g. original + translation).
+        Each chunk keeps its best score across all queries."""
+        best = np.full(len(self.chunks), -1.0)
+        for query in queries:
+            q = self.model.encode(
+                [f"query: {query}"], normalize_embeddings=True
+            )[0]
+            best = np.maximum(best, self.matrix @ q)
+        top = np.argsort(best)[::-1][:k]
+        return [(self.chunks[i], float(best[i])) for i in top]
